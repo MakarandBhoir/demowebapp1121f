@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <div class="brand-mark">UMP</div>
+                <div>
+                    <p class="eyebrow">SaaS Admin Workspace</p>
+                    <h1>User Management Portal</h1>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" aria-label="Primary navigation">
+                <button class="nav-link is-active" data-route="home">Home</button>
+                <button class="nav-link" data-route="users">Users</button>
+                <button class="nav-link" data-route="create">Create User</button>
+            </nav>
+
+            <div class="topbar-actions">
+                <button id="themeToggle" class="ghost-button" type="button" aria-label="Toggle dark mode">
+                    <span class="theme-icon">◐</span>
+                    <span>Theme</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="content-shell">
+            <section class="hero-panel">
+                <div>
+                    <p class="eyebrow">Operations overview</p>
+                    <h2>Monitor users, manage access, and keep your directory current.</h2>
+                    <p class="hero-copy">
+                        A lightweight admin dashboard built with plain HTML, CSS, and JavaScript.
+                        It connects directly to the demo REST API and keeps interaction states visible.
+                    </p>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric-chip">
+                        <span class="metric-label">API Endpoint</span>
+                        <strong>/users</strong>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="metric-label">Mode</span>
+                        <strong>Live Demo</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="homeSection" class="view-section is-active" data-view="home">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Dashboard</p>
+                        <h3>Snapshot</h3>
+                    </div>
+                    <button id="dashboardRefreshBtn" class="secondary-button" type="button">Refresh Summary</button>
+                </div>
+
+                <div class="summary-grid">
+                    <article class="summary-card accent-blue">
+                        <span>Total Users</span>
+                        <strong id="totalUsersValue">--</strong>
+                        <small>Users available from the REST API</small>
+                    </article>
+                    <article class="summary-card accent-green">
+                        <span>Active Users</span>
+                        <strong id="activeUsersValue">--</strong>
+                        <small>Mocked using a role-based heuristic for demo purposes</small>
+                    </article>
+                    <article class="summary-card accent-slate">
+                        <span>Admin Roles</span>
+                        <strong id="adminUsersValue">--</strong>
+                        <small>Users with elevated permissions</small>
+                    </article>
+                </div>
+
+                <div class="panel-grid">
+                    <article class="panel card-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Trends</p>
+                                <h4>Directory health</h4>
+                            </div>
+                        </div>
+                        <div class="health-list">
+                            <div>
+                                <span class="health-label">Search-ready records</span>
+                                <strong id="searchableUsersValue">--</strong>
+                            </div>
+                            <div>
+                                <span class="health-label">Last refresh</span>
+                                <strong id="lastRefreshValue">Not loaded</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel card-panel api-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="eyebrow">Security Demo</p>
+                                <h4>API response details</h4>
+                            </div>
+                        </div>
+                        <p class="panel-copy">
+                            Failed requests are surfaced here to help demonstrate raw API behavior and error payloads.
+                        </p>
+                        <pre id="apiErrorOutput" class="api-error-output">No API errors captured.</pre>
+                    </article>
+                </div>
+            </section>
+
+            <section id="usersSection" class="view-section" data-view="users">
+                <div class="section-heading users-toolbar-heading">
+                    <div>
+                        <p class="eyebrow">User Directory</p>
+                        <h3>Users</h3>
+                    </div>
+                    <div class="toolbar-actions">
+                        <div class="search-field">
+                            <input id="searchInput" type="search" placeholder="Search by name, email, or role"
+                                aria-label="Search users">
+                        </div>
+                        <button id="refreshUsersBtn" class="secondary-button" type="button">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="table-controls">
+                    <div class="sort-group">
+                        <label for="sortField">Sort by</label>
+                        <select id="sortField">
+                            <option value="name">Name</option>
+                            <option value="email">Email</option>
+                        </select>
+                        <button id="sortDirectionBtn" class="ghost-button" type="button">Ascending</button>
+                    </div>
+                    <div class="pagination-info" id="paginationInfo">Page 1 of 1</div>
+                </div>
+
+                <div class="table-panel panel">
+                    <div id="tableLoader" class="loader-overlay" hidden>
+                        <div class="spinner" aria-hidden="true"></div>
+                        <p>Loading users...</p>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state-cell">No users loaded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-controls">
+                        <button id="prevPageBtn" class="ghost-button" type="button">Previous</button>
+                        <button id="nextPageBtn" class="ghost-button" type="button">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="createSection" class="view-section" data-view="create">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">User Editor</p>
+                        <h3 id="formTitle">Create User</h3>
+                    </div>
+                </div>
+
+                <div class="panel form-panel">
+                    <form id="userForm" novalidate>
+                        <input id="userId" type="hidden">
+
+                        <div class="form-grid">
+                            <label>
+                                <span>Name</span>
+                                <input id="nameInput" name="name" type="text" required placeholder="Enter full name">
+                            </label>
+
+                            <label>
+                                <span>Email</span>
+                                <input id="emailInput" name="email" type="email" required
+                                    placeholder="Enter email address">
+                            </label>
+
+                            <label>
+                                <span>Password</span>
+                                <input id="passwordInput" name="password" type="password" required
+                                    placeholder="Enter temporary password">
+                            </label>
+
+                            <label>
+                                <span>Role</span>
+                                <select id="roleInput" name="role" required>
+                                    <option value="USER">USER</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="submitBtn" class="primary-button" type="submit">Create User</button>
+                            <button id="resetBtn" class="ghost-button" type="button">Reset</button>
+                        </div>
+
+                        <p id="formMessage" class="form-message" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="confirmModal" class="modal" hidden>
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <h3 id="confirmTitle">Delete user?</h3>
+            <p id="confirmText">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="ghost-button" type="button">Cancel</button>
+                <button id="confirmDeleteBtn" class="danger-button" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

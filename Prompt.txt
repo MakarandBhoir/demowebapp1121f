@@ -1,0 +1,114 @@
+Create a professional-looking frontend web application using plain HTML, CSS, and JavaScript (no frameworks) that consumes REST APIs from:
+
+https://demowebapp1121.azurewebsites.net
+
+## General Requirements
+
+* Use modern, clean UI design (inspired by SaaS dashboards)
+* Responsive layout (desktop + mobile)
+* Use CSS Flexbox/Grid
+* No external frameworks (no React/Angular)
+* Organize code into:
+
+  * index.html
+  * styles.css
+  * app.js
+  * api.js
+
+## UI Features
+
+Create a "User Management Dashboard" with:
+
+### 1. Header
+
+* App title: "User Management Portal"
+* Navigation menu (Home, Users, Create User)
+
+### 2. Dashboard Section
+
+* Show summary cards:
+
+  * Total Users
+  * Active Users (mock if needed)
+* Clean card UI with shadows and spacing
+
+### 3. Users List Page
+
+* Fetch users from API (GET /users)
+* Display in a table:
+
+  * ID, Name, Email, Role
+* Add:
+
+  * Search bar (filter users client-side)
+  * Refresh button
+  * Loading spinner
+
+### 4. Create User Form
+
+* Form fields:
+
+  * Name
+  * Email
+  * Password
+  * Role (dropdown)
+* Submit via POST /users
+* Show success and error messages
+
+### 5. Edit User
+
+* Populate form with existing data
+* Update using PUT /users/{id}
+
+### 6. Delete User
+
+* Add delete button per row
+* Confirmation modal before delete
+
+## API Integration
+
+* Create api.js with reusable functions:
+
+  * getUsers()
+  * getUserById(id)
+  * createUser(data)
+  * updateUser(id, data)
+  * deleteUser(id)
+* Use fetch API
+* Handle errors gracefully
+
+## UX Enhancements
+
+* Loading indicators for API calls
+* Toast notifications for success/error
+* Smooth transitions and hover effects
+* Disable buttons during API calls
+
+## Styling
+
+* Use modern color palette (blue/white/gray)
+* Rounded corners, shadows, spacing
+* Clean typography
+* Professional dashboard look
+
+## Security Demo (optional)
+
+* Add a section to display API error responses
+* Show how unsafe input behaves (for demo)
+
+## Configuration
+
+* Keep base API URL configurable:
+  const BASE_URL = "https://demowebapp1121.azurewebsites.net";
+
+## Bonus Features
+
+* Dark mode toggle
+* Pagination for users table
+* Sort users by name/email
+
+## Output
+
+* Generate complete working frontend code
+* Ensure it runs by simply opening index.html
+* Include comments explaining major parts
